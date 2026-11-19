@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="정부기관과 기업을 위한 보안 컨설팅 및 보안 소프트웨어. 조직의 환경을 이해하고, 실행 가능한 보안을 설계합니다.">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>{{title}} | 미로누</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('site-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <script src="./site.config.js" defer></script>
+  <script src="./script.js" defer></script>
+  <script src="./preferences.js" defer></script>
+</head>
+<body data-page="{{page}}" data-title-ko="{{title}}" data-title-en="{{title_en}}">
+  <a class="skip" href="#main">본문으로 바로가기</a>
+{{header}}
+  <main id="main">
+{{content}}
+  </main>
+{{footer}}
+</body>
+</html>

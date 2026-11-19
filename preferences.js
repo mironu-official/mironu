@@ -1,0 +1,134 @@
+(() => {
+  const root = document.documentElement;
+  const config = window.SITE_CONFIG || {};
+  const save = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
+  const read = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+  const themeToggle = document.querySelector('.theme-toggle');
+  const languageToggle = document.querySelector('.language-toggle');
+  function updateThemeLabel() {
+    const dark = root.dataset.theme === 'dark';
+    const label = root.lang === 'en' ? `Switch to ${dark ? 'light' : 'dark'} mode` : `${dark ? '라이트' : '다크'} 모드로 변경`;
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+  }
+  function theme(value) {
+    root.dataset.theme = value;
+    updateThemeLabel();
+    document.querySelector('meta[name="theme-color"]').content = value === 'dark' ? '#090d24' : '#f5f7ff';
+  }
+  themeToggle.addEventListener('click', () => { const value = root.dataset.theme === 'dark' ? 'light' : 'dark'; theme(value); save('site-theme', value); });
+  theme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  const translations = {
+    '기술을 이해하고, 조직의 신뢰를 지킵니다.':'Understanding technology. Protecting organizational trust.', '보안의 빈틈을 찾고, 실행 가능한 답을 만듭니다.':'Identify the gaps. Build a practical way forward.',
+    '보안 제품':'Security products', '보안 컨설팅':'Security consulting', '도입 문의':'Get in touch', '보안 정책·이행 관리':'Security Policy & Execution Management', '정책에서 실행까지 연결하는 보안 관리':'Connecting security policies to everyday action', '제품 둘러보기':'Explore products',
+    '정책이 현장의 실행으로':'From security policy', '이어질 수 있도록.':'to everyday action.', '조직의 보안 업무를 위한 제품을':'Products for your security workflows,', '하나씩 준비합니다.':'developed one at a time.', '규정을 보관하는 데서 한 걸음 더.':'Go beyond storing policies.', '정책과 담당 업무, 이행 기록을 연결해':'Connect policies, assigned tasks, and execution records', '보안 업무를 한곳에서 관리하는 제품입니다.':'to manage security work in one place.', '제품 상담하기':'Discuss this product', '정책과 기준':'Policies and standards', '조직의 정책·지침·절차를 일관된 기준으로 관리하는 방향을 검토합니다.':'Exploring a consistent approach to managing organizational policies, guidelines, and procedures.', '업무와 이행':'Tasks and execution', '보안 과제와 담당 업무, 수행 현황을 연결하는 흐름을 설계합니다.':'Designing a workflow that connects security tasks, ownership, and progress.', '기록과 점검':'Records and reviews', '수행 기록을 모으고 점검에 활용할 수 있는 관리 방식을 구체화합니다.':'Defining how execution records can be collected and used in reviews.',
+    '회사 소개':'Company', '기술을 이해하고,':'Understanding technology.', '조직의 신뢰를 지킵니다.':'Protecting organizational trust.', '정부기관과 기업을 위한':'For public institutions and enterprises.', '보안 컨설팅 · 소프트웨어 파트너.':'Your security consulting and software partner.',
+    '진단에서 도입까지,':'From assessment to adoption,', '보안을 하나의 흐름으로.':'a connected approach to security.', '각 조직의 업무와 운영 환경에서 출발합니다. 보안 과제를 구체화하는 컨설팅과 프로그램 도입을 연결해, 실행할 수 있는 개선 방향을 함께 찾습니다.':'We start with your business and operating environment. By connecting security consulting with software adoption, we work with you to identify practical improvements.', '협업 문의하기':'Work with us',
+    '회사명':'Company name', '대상 고객':'Who we serve', '정부기관 · 공공기관 · 기업':'Government · Public institutions · Enterprises', '사업 분야':'Business areas', '보안 컨설팅 · 보안 진단 · 프로그램 판매':'Security consulting · Assessments · Software sales', '협업 범위':'Engagement scope', '현황 분석부터 도입 검토 및 후속 지원 협의까지':'From current-state analysis to adoption planning and follow-up support discussions',
+    '함께 일할 때 지키는 세 가지 원칙':'Three principles that guide our work', '맥락을 먼저':'Context first', '같은 기술도 환경에 따라 답이 달라집니다. 업무와 자산, 운영 조건을 먼저 살핍니다.':'The right approach depends on the environment. We begin with your business, assets, and operational context.', '명확한 소통':'Clear communication', '범위와 결과물을 구체적으로 합의하고, 위험과 개선 우선순위를 이해하기 쉽게 전달합니다.':'We agree on scope and deliverables, and communicate risks and improvement priorities clearly.', '실행의 연결':'Continuity in action', '진단의 결과가 실제 개선으로 이어지도록, 도입과 운영에 필요한 다음 단계를 함께 검토합니다.':'We explore the next steps for adoption and operations so assessment findings can lead to practical improvements.',
+    '맨 위로 ↑':'Back to top ↑', '본문으로 바로가기':'Skip to content', '메뉴':'Menu', '전문 분야':'Expertise', '소프트웨어':'Software', '수행 방식':'Our approach', '프로젝트 문의':'Contact us',
+    '복잡한 위협 앞에,':'When threats are complex,', '명확한':'bring clarity to', '보안의 기준.':'your security.',
+    '조직의 환경을 이해하는 컨설팅부터':'From consulting that understands your organization', '현장에서 작동하는 소프트웨어까지.':'to software that works in practice.', '정부기관과 기업의 안전한 내일을 설계합니다.':'Building a safer tomorrow for public institutions and enterprises.',
+    '보안 과제 상담하기':'Discuss your security needs', '전문 분야 살펴보기':'Explore our expertise', '다층적 보호, 하나의 방향':'Layered protection. One direction.',
+    '보안의 시작은 기술보다':'Security begins with', '조직을 이해하는 일입니다.':'understanding your organization.', '환경을 읽고':'Understand the context', '위험을 정의하고':'Define the risks', '실행으로 연결합니다':'Turn insight into action',
+    '보안의 빈틈을 찾고,':'Identify the gaps.', '실행 가능한 답을 만듭니다.':'Build a practical way forward.', '기술과 관리 체계를 함께 살펴':'We review technology and governance together', '조직에 필요한 보안 과제를 구체화합니다.':'to define the security priorities that matter.',
+    '보안 진단 · 취약점 분석':'Security assessments', '시스템과 서비스의 위험 요소를 점검하고, 대응 우선순위와 개선 방향을 제안합니다.':'Assess risks across systems and services, with clear priorities and recommendations for improvement.',
+    '웹·애플리케이션 보안 점검':'Web and application security reviews', '인프라·운영 환경 진단':'Infrastructure and operational assessments', '취약점 개선 및 이행 점검':'Remediation and follow-up reviews',
+    '정보보호 컨설팅':'Security consulting', '업무와 자산의 특성을 바탕으로 정보보호 정책과 관리 체계의 개선 방향을 설계합니다.':'Shape security policies and governance around your business processes and information assets.',
+    '정보보호 현황 및 격차 분석':'Security maturity and gap analysis', '보안 정책·운영 절차 수립':'Security policies and operating procedures', '중장기 정보보호 로드맵':'Strategic security roadmaps',
+    '보안 소프트웨어':'Security software', '반복되는 보안 업무를 줄이고 운영의 가시성을 높이는 프로그램의 도입을 지원합니다.':'Support software adoption to reduce repetitive security tasks and improve operational visibility.',
+    '보안 프로그램 판매·도입 상담':'Software licensing and adoption consultation', '조직 환경에 맞는 적용 검토':'Deployment planning for your environment', '활용 및 운영 지원 협의':'Usage and operational support planning',
+    '보안 전략을':'Turn security strategy', '일상의 도구로.':'into everyday tools.', '좋은 보안은 현장에서 이어져야 합니다.':'Effective security must work in practice.', '조직의 보안 과제와 운영 환경을 바탕으로':'Starting with your security needs and operating environment,', '적합한 소프트웨어와 도입 방향을 함께 검토합니다.':'we explore the right software and adoption approach together.',
+    '소프트웨어 도입 문의':'Discuss software adoption', '제품별 기능·라이선스·지원 범위는 상담 시 안내합니다.':'Product features, licensing, and support scope are discussed during consultation.',
+    '진단과 분석':'Assess and analyze', '소프트웨어 적용':'Enable with software', '운영과 개선':'Operate and improve', '조직의 환경에 맞는 연결, 지속 가능한 보안.':'Connected to your environment. Built for sustainable security.',
+    '처음부터 끝까지,':'A clear process,', '명확한 과정으로.':'from start to finish.', '과제의 범위와 결과물을 먼저 합의하고,':'We agree on scope and deliverables first,', '실무에서 활용할 수 있는 방향을 제안합니다.':'then recommend steps your team can put into practice.',
+    '환경 이해':'Understand', '조직의 업무, 시스템 환경과':'Understand your business and systems,', '현재의 보안 과제를 확인합니다.':'and identify your current security needs.', '범위 설계':'Define the scope', '수행 범위와 일정, 산출물 및':'Define scope, timelines, deliverables,', '협업 방식을 구체화합니다.':'and how we will work together.',
+    '진단 · 실행':'Assess and execute', '합의된 범위에 따라 분석하고':'Analyze within the agreed scope', '개선 과제와 실행 방안을 도출합니다.':'and develop practical improvement actions.', '결과 · 후속 지원':'Share and support', '결과와 우선순위를 공유하고':'Share findings and priorities,', '후속 지원 범위를 협의합니다.':'and agree on follow-up support.',
+    '지금 마주한 보안 과제,':'Your next security challenge.', '함께 이야기해 보세요.':'Let’s work through it together.', '컨설팅, 프로그램 도입, 사업 협력에 대한':'For consulting, software adoption,', '문의 내용을 이메일로 보내주세요.':'or business partnerships, get in touch by email.',
+    '현재 문의 이메일을 이용할 수 없습니다.':'The contact email is currently unavailable.', '메일 앱이 열리지 않으면 위 이메일 주소로 직접 보내주세요.':'If your mail app does not open, email the address above directly.',
+    '문의 분야':'Inquiry type', '보안 컨설팅 문의':'Security consulting', '보안 진단 문의':'Security assessment', '사업 협력 및 기타 문의':'Partnerships and other inquiries', '문의 내용':'Your message',
+    '입력 내용은 서버에 저장되지 않습니다. 버튼을 누르면 기기의 메일 앱이 열립니다. 민감한 정보는 입력하지 마세요.':'Your message is not stored on a server. The button opens your mail app. Please do not include sensitive information.', '메일 앱으로 문의하기':'Open in mail app', '맨 위로':'Back to top'
+  };
+  Object.assign(translations, {
+  "보안 컨설팅 · 소프트웨어": "Security consulting & software",
+  "공공기관과 기업의": "For public institutions and enterprises,",
+  "보안 업무를 진단하고,": "we assess security needs",
+  "보안 도구를 제공합니다.": "and provide security tools.",
+  "보안 진단과 정보보호 컨설팅, 보안 프로그램 도입을 지원합니다.": "Security assessments, information security consulting, and software adoption support.",
+  "현재 필요한 업무와 검토 중인 과제를 알려주세요.": "Tell us what you need to assess or improve.",
+  "상담 문의": "Contact us",
+  "컨설팅 안내": "Consulting services",
+  "보안 관리": "Security management",
+  "정책": "Policy",
+  "기술": "Technology",
+  "운영": "Operations",
+  "어떤 업무가 필요하신가요?": "What do you need help with?",
+  "진단이 필요한 시스템부터 정리하고 싶은 보안 업무까지,": "From systems that need assessment to security workflows,",
+  "상담을 통해 수행 범위를 정합니다.": "we define the scope with you.",
+  "웹·애플리케이션과 인프라의 보안 진단,": "Web, application, and infrastructure assessments,",
+  "정보보호 정책과 운영 절차 검토": "security policy and operating procedure reviews",
+  "보안 정책·이행 관리 제품 소개와": "Security Policy & Execution Management",
+  "프로그램 도입 상담": "and software adoption inquiries",
+  "보안 컨설팅과": "We are preparing security consulting",
+  "소프트웨어 도입 지원": "and software adoption support.",
+  "기관과 기업의 보안 업무를 돕습니다.": "Supporting security work in institutions and enterprises.",
+  "정부기관과 기업을 대상으로 보안 진단·컨설팅과 보안 소프트웨어 도입을 지원합니다. 상담 시 조직의 환경과 필요한 업무를 확인하고, 수행 범위와 결과물, 지원 조건을 협의합니다.": "We support security assessments, consulting, and software adoption for public institutions and enterprises. During consultation, we review your environment and needs, and agree on scope, deliverables, and support terms.",
+  "업무를 시작하기 전에": "Before work begins",
+  "범위와 결과물을 먼저 정합니다.": "Agree on scope and deliverables first.",
+  "점검 대상, 일정, 산출물을 협의한 뒤 업무를 진행합니다. 추가 요청이나 범위 변경이 생기면 별도로 논의합니다.": "We agree on assessment targets, timelines, and deliverables before starting. Additional requests and scope changes are discussed separately.",
+  "진단과 제품 도입을 구분해 안내합니다.": "Clarify consulting and product adoption separately.",
+  "컨설팅 수행 범위와 프로그램의 기능·라이선스·운영 지원 조건을 각각 확인할 수 있도록 안내합니다.": "We explain consulting scope separately from software features, licensing, and operational support terms.",
+  "점검할 대상을 정하고,": "Define what to assess.",
+  "개선할 내용을 확인합니다.": "Identify what to improve.",
+  "시스템 보안 진단과 정보보호 관리 체계 검토를 지원합니다.": "We support system security assessments and security management reviews.",
+  "세부 항목과 결과물은 상담 시 협의합니다.": "Detailed scope and deliverables are agreed during consultation.",
+  "도입 안내": "Adoption guidance",
+  "수행 방식": "Our approach",
+  "문의": "Contact",
+  "제품 구성": "Product scope",
+  "제품 소개": "Product overview",
+  "보안 업무에 필요한 도구": "Tools for security work",
+  "제품별 소개와 제공 범위를 순차적으로 안내합니다.": "Product information and scope will be published as each product is prepared.",
+  "도입을 검토하고 계신가요?": "Considering adoption?",
+  "운영 환경과 필요한 기능을 알려주시면 적용 범위와 지원 조건을 함께 검토합니다.": "Tell us your environment and required features so we can review the deployment scope and support terms.",
+  "제품 도입 문의": "Product inquiries",
+  "어떤 업무를 검토하고 계신가요?": "What are you planning?",
+  "상담부터 결과 전달까지": "From consultation to delivery",
+  "수행 범위와 일정을 문의해 주세요.": "Ask about scope and timelines."
+});
+  // Translate individual text nodes to preserve links, icons, form values, and layout.
+  const nodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest('script,style,[data-company],.preferences')) continue;
+    const key = node.textContent.trim();
+    if (translations[key]) nodes.push({ node, original: node.textContent, english: node.textContent.replace(key, translations[key]) });
+  }
+  // Option values remain Korean internally so topic shortcuts work in both languages.
+  document.querySelectorAll('option').forEach(option => { option.value = option.textContent; });
+  const attributes = [
+    ['.brand[aria-label]', 'aria-label', 'Home'], ['.menu-toggle', 'aria-label', 'Open menu'], ['#navigation', 'aria-label', 'Main navigation'],
+    ['#inquiry-message', 'placeholder', 'Tell us your organization, security needs, and preferred timeline.'],
+    ['.security-art', 'aria-label', 'Concept illustration of layered security boundaries protecting core assets'],
+    ['.solution-diagram', 'aria-label', 'A process connecting assessment findings to software adoption and operational improvement']
+  ].map(([selector, attr, en]) => { const el = document.querySelector(selector); return el ? { el, attr, en, ko: el.getAttribute(attr) } : null; }).filter(Boolean);
+  function language(value) {
+    root.lang = value;
+    nodes.forEach(({node, original, english}) => { node.textContent = value === 'en' ? english : original; });
+    attributes.forEach(({el,attr,en,ko}) => el.setAttribute(attr, value === 'en' ? en : ko));
+    const name = value === 'en' ? (config.companyNameEn || config.companyName || 'mironu') : (config.companyName || '미로누');
+    document.querySelectorAll('[data-company]').forEach(el => { el.textContent = name; });
+    document.title = `${value === 'en' ? document.body.dataset.titleEn : document.body.dataset.titleKo} | ${name}`;
+    document.querySelector('meta[name="description"]').content = value === 'en' ? 'Security consulting and software for public institutions and enterprises. Practical security built around your organization.' : '정부기관과 기업을 위한 보안 컨설팅 및 보안 소프트웨어. 조직의 환경을 이해하고, 실행 가능한 보안을 설계합니다.';
+    document.querySelector('.language-code').textContent = value === 'en' ? 'EN' : 'KR';
+    const languageLabel = value === 'en' ? '한국어로 변경' : 'Switch to English';
+    languageToggle.setAttribute('aria-label', languageLabel);
+    languageToggle.title = languageLabel;
+    updateThemeLabel();
+    const status = document.querySelector('#email-status');
+    if (status) status.textContent = document.querySelector('[data-email-link]:not([hidden])') ? (value === 'en' ? 'If your mail app does not open, email the address above directly.' : '메일 앱이 열리지 않으면 위 이메일 주소로 직접 보내주세요.') : (value === 'en' ? 'The contact email is currently unavailable.' : '현재 문의 이메일을 이용할 수 없습니다.');
+  }
+  languageToggle.addEventListener('click', () => { const value = root.lang === 'en' ? 'ko' : 'en'; language(value); save('site-language', value); });
+  language(read('site-language') === 'en' ? 'en' : 'ko');
+})();
