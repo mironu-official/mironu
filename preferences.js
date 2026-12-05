@@ -98,6 +98,71 @@
 });
   // Translate individual text nodes to preserve links, icons, form values, and layout.
   const nodes = [];
+  Object.assign(translations, {
+  "정보보호": "Information Security",
+  "통합플랫폼": "Platform",
+  "어떤 자산에 위험이 있는지, 누가 조치를 맡았는지,": "See which assets are at risk, who owns each action,",
+  "무엇으로 완료를 확인할지 한곳에서 관리합니다.": "and what evidence confirms completion.",
+  "플랫폼 살펴보기": "Explore the platform",
+  "도입 문의": "Get in touch",
+  "위험을 찾은 다음이 중요합니다.": "What happens after you identify a risk?",
+  "하나의 보안 과제가 어떻게 이행 실적으로 이어지는지 확인해 보세요.": "Follow one security task from assessment to monthly reporting.",
+  "업무 흐름 자세히 보기": "Explore the workflow",
+  "정보보호 컨설팅": "Security consulting",
+  "조직의 업무 환경과 관리체계를 검토하고, 우선순위에 따라 개선할 과제와 담당 부서를 정리합니다.": "We review your operating environment and management practices, then prioritize improvements and identify responsible teams.",
+  "컨설팅 안내": "Consulting services",
+  "일상에서 발견한 아이디어를 소프트웨어로 만듭니다.": "We build software around ideas drawn from daily life.",
+  "자산과 위험 평가": "Assets and risks",
+  "조치 계획 수립": "Action planning",
+  "증적과 검토": "Evidence review",
+  "월별 이행 실적": "Monthly results",
+  "정보보호 계획": "Security plan",
+  "가상 업무 예시": "Illustrative example",
+  "인사 시스템의 권한 검토": "Review access to the HR system",
+  "부서 이동 후에도 이전 업무 권한이 남을 수 있습니다. 해당 자산에 연결된 위험과 관리 기준을 함께 확인합니다.": "Employees may retain access from a previous role after a transfer. Review the risk and the controls associated with the asset.",
+  "관리 자산": "Asset",
+  "인사 시스템": "HR system",
+  "검토 항목": "Review item",
+  "인사이동 시 접근권한 변경": "Access changes on transfer",
+  "담당자와 기한 지정": "Assign an owner and due date",
+  "인사이동 명단과 현재 권한을 대조하는 업무를 계획에 넣고 담당 부서와 완료 기한을 정합니다.": "Add a task to compare employee transfers against current permissions. Set a team and deadline.",
+  "담당 부서": "Owner",
+  "정보시스템 운영팀": "IT operations",
+  "완료 기한": "Due date",
+  "6월 30일": "June 30",
+  "조치 결과와 증적 확인": "Verify the evidence",
+  "담당자가 권한 변경 내역을 등록합니다. 검토자는 조치 내용을 확인하고 판단 근거를 남깁니다.": "The owner records access changes. The reviewer checks the actions and documents the reasoning behind the decision.",
+  "완료 증적": "Evidence",
+  "접근권한 검토 기록": "Access review record",
+  "검토 결과": "Review result",
+  "6월 24일 완료": "Completed June 24",
+  "6월에 마친 과제 확인": "Review completed actions in June",
+  "권한 검토 과제는 완료일 기준으로 6월 실적에 포함됩니다. 다시 열린 과제는 완료 건수에서 빠집니다.": "The review counts toward June based on its completion date. Reopened items are excluded from the completed count.",
+  "전체 관리대상": "Total in scope",
+  "20건": "20 tasks",
+  "6월 완료": "Completed in June",
+  "5건 · 25%": "5 tasks · 25%",
+  "소담영어": "Sodam English",
+  "그림과 소리로 배우는 초등 영어": "English for children through pictures and sound",
+  "정보보호 통합플랫폼": "Information Security Platform",
+  "자산별 위험을 평가하고 담당자를 지정한 뒤, 이행 증적과 실적을 같은 기준으로 관리하는 ISMS 업무 플랫폼을 개발하고 있습니다.": "We are developing an ISMS platform that connects asset risk assessments, task ownership, evidence and reporting.",
+  "보안 정책·이행 관리": "Security policy and implementation",
+  "수행 방식": "Our approach",
+  "조직의 보안 기준을 실제 업무와 연결하고, 이행 여부를 확인할 수 있는 기록을 남깁니다.": "Connect policies to daily work and keep a record of what was done.",
+  "자산과 관리 기준": "Assets and controls",
+  "관리할 자산을 정리하고 공통 위협과 관련 통제항목을 연결합니다.": "Organize assets and map common threats to applicable controls.",
+  "위험분석과 평가": "Risk assessment",
+  "자산별 평가 결과를 바탕으로 조치할 대상을 검토하고, 재검토 시 결정과 사유를 기록합니다.": "Review actions based on the assessment of each asset. Record decisions and rationale when reassessing tasks.",
+  "조치할 과제에 담당자와 일정을 지정하고, 완료 내역과 분야별 이행률을 확인합니다.": "Assign owners and deadlines, review completed work and track progress by area.",
+  "증적과 보고서": "Evidence and reporting",
+  "항목별로 증적과 작성 이력을 관리합니다. 화면과 보고서는 같은 버전의 데이터를 사용합니다.": "Maintain evidence and revision history for each item. The interface and reports use the same data version.",
+  "업무 예시 보기": "See a worked example",
+  "미로누는 공공기관과 기업의 정보보호 업무를 위한 소프트웨어를 개발합니다.": "Mironu develops information security software for public institutions and enterprises.",
+  "담당자가 바뀌어도 과제의 근거와 진행 상황을 이어서 확인할 수 있도록 업무 기록을 연결합니다.": "We connect records so new owners can see the rationale and status of each task.",
+  "미로누가 직접 기획하고 개발하는 독립 서비스입니다.": "Independent products designed and built by Mironu.",
+  "아이들이 그림을 누르고 낱말과 말 덩어리를 들으며 문장의 뜻을 알아가는 영어 학습 앱입니다. 첫 수업을 웹에서 체험해 보세요.": "Children tap pictures and listen to words and phrases to understand sentences. Try the first lesson online.",
+  "보안 플랫폼": "Platform"
+});
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
@@ -120,7 +185,7 @@
     const name = value === 'en' ? (config.companyNameEn || config.companyName || 'mironu') : (config.companyName || '미로누');
     document.querySelectorAll('[data-company]').forEach(el => { el.textContent = name; });
     document.title = `${value === 'en' ? document.body.dataset.titleEn : document.body.dataset.titleKo} | ${name}`;
-    document.querySelector('meta[name="description"]').content = value === 'en' ? 'Security consulting and software for public institutions and enterprises. Practical security built around your organization.' : '정부기관과 기업을 위한 보안 컨설팅 및 보안 소프트웨어. 조직의 환경을 이해하고, 실행 가능한 보안을 설계합니다.';
+    document.querySelector('meta[name="description"]').content = value === 'en' ? 'Mironu connects asset and risk assessments with action plans, evidence and monthly reporting.' : '미로누의 정보보호 통합플랫폼은 자산과 위험 평가, 조치 계획, 증적과 월별 이행 실적을 연결합니다.';
     document.querySelector('.language-code').textContent = value === 'en' ? 'EN' : 'KR';
     const languageLabel = value === 'en' ? '한국어로 변경' : 'Switch to English';
     languageToggle.setAttribute('aria-label', languageLabel);

@@ -40,3 +40,12 @@
     status.textContent = localized('메일 앱에서 내용을 확인하고 직접 전송해 주세요. 앱이 열리지 않으면 위 주소로 직접 보내주세요.', 'Review and send your message in your mail app. If it does not open, email the address above directly.');
   });
 })();
+
+document.querySelectorAll('.mnSteps button').forEach(button => {
+  button.addEventListener('click', () => {
+    button.closest('.mnSteps').querySelectorAll('button').forEach(item => {
+      item.setAttribute('aria-pressed', String(item === button));
+      document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+    });
+  });
+});
