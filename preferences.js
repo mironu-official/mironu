@@ -19,6 +19,38 @@
   themeToggle.addEventListener('click', () => { const value = root.dataset.theme === 'dark' ? 'light' : 'dark'; theme(value); save('site-theme', value); });
   theme(root.dataset.theme === 'dark' ? 'dark' : 'light');
   const translations = {
+
+  "인사 시스템 · 접근권한 검토": "HR system · Access review",
+  "정보시스템 운영팀이 퇴직자 계정의 권한 회수 기록을 확인했습니다.": "IT operations verified the access revocation logs for former employees.",
+  "DB 암호화 키 교체 주기 점검": "Database key rotation",
+  "검토 필요 · 최근 교체일과 다음 교체 예정일을 정책 기준과 대조합니다.": "Review required · Compare the last and next rotation dates with policy.",
+  "월별 이행 실적 · 5 / 20": "Monthly progress · 5 / 20",
+  "20건 중 5건 완료 · 남은 15건은 담당자별로 기한을 확인합니다.": "5 of 20 completed · Check deadlines with the owners of the remaining 15 tasks.",
+  "계정과 접근권한": "Accounts and access",
+  "계정 부여·변경·회수 요청을 결재 기록과 연결해 권한 이력을 확인합니다.": "Trace access grants, changes and revocations to their approvals.",
+  "개인정보 흐름도와 흐름표": "Personal data flows",
+  "수집부터 파기까지 처리 단계별로 항목과 담당 부서를 대조합니다.": "Check data fields and responsible teams from collection to disposal.",
+  "인증과 실태평가": "Certification and assessment",
+  "공통 증적을 기준으로 ISMS-P와 ISO 27001의 관련 요구사항을 함께 검토합니다.": "Review related ISMS-P and ISO 27001 requirements using shared evidence.",
+  "정보보호 업무 통합플랫폼": "Security management platform",
+  "위험을 평가한 담당자와 조치를 승인한 검토자가 같은 이력을 확인합니다.": "Risk owners and reviewers share a single history of decisions.",
+  "학습 앱과 지식 콘텐츠": "Learning apps and knowledge content",
+  "소담영어와 생활 속 화학 프로젝트로 일상에서 배울 수 있는 도구를 만듭니다.": "Sodam English and everyday chemistry bring learning into daily life.",
+  "소담영어 · 영어 순서대로 읽기": "Sodam English · Read in order",
+  "An apple → is a fruit. 사과는 → 과일이에요. 앞에서 읽은 뜻에 다음 말 덩어리를 이어 봅니다.": "An apple → is a fruit. Build meaning one phrase at a time.",
+  "생활 속 원소와 화학 · 개발 중": "Everyday chemistry · In development",
+  "생활 속 물건을 출발점으로 원소와 물질의 성질을 탐구합니다.": "Explore elements and materials through everyday objects.",
+  "원리부터 다시 설계하기": "Design from first principles",
+  "기존 메뉴를 옮기기 전에 사용자가 끝내야 하는 일의 순서를 정합니다.": "Start with the tasks people need to finish before designing menus.",
+  "한 번 기록하고 함께 쓰기": "Record once and reuse",
+  "승인된 변경 내용을 관리대장과 증적 검토에 함께 활용합니다.": "Reuse approved changes in registers and evidence reviews.",
+  "고객 데이터 비공개": "Customer data stays private",
+  "제품 설명에는 고객 자료 대신 가상의 업무 사례를 사용합니다.": "Product demonstrations use fictional examples to protect customer data.",
+  "업무 설계": "Workflow design",
+  "도입 · 프로젝트 문의하기": "Discuss a project",
+  "MIRONU LAB · 소담 문의": "MIRONU LAB · Sodam"
+,
+
     '기술을 이해하고, 조직의 신뢰를 지킵니다.':'Understanding technology. Protecting organizational trust.', '보안의 빈틈을 찾고, 실행 가능한 답을 만듭니다.':'Identify the gaps. Build a practical way forward.',
     '보안 제품':'Security products', '보안 컨설팅':'Security consulting', '도입 문의':'Get in touch', '보안 정책·이행 관리':'Security Policy & Execution Management', '정책에서 실행까지 연결하는 보안 관리':'Connecting security policies to everyday action', '제품 둘러보기':'Explore products',
     '정책이 현장의 실행으로':'From security policy', '이어질 수 있도록.':'to everyday action.', '조직의 보안 업무를 위한 제품을':'Products for your security workflows,', '하나씩 준비합니다.':'developed one at a time.', '규정을 보관하는 데서 한 걸음 더.':'Go beyond storing policies.', '정책과 담당 업무, 이행 기록을 연결해':'Connect policies, assigned tasks, and execution records', '보안 업무를 한곳에서 관리하는 제품입니다.':'to manage security work in one place.', '제품 상담하기':'Discuss this product', '정책과 기준':'Policies and standards', '조직의 정책·지침·절차를 일관된 기준으로 관리하는 방향을 검토합니다.':'Exploring a consistent approach to managing organizational policies, guidelines, and procedures.', '업무와 이행':'Tasks and execution', '보안 과제와 담당 업무, 수행 현황을 연결하는 흐름을 설계합니다.':'Designing a workflow that connects security tasks, ownership, and progress.', '기록과 점검':'Records and reviews', '수행 기록을 모으고 점검에 활용할 수 있는 관리 방식을 구체화합니다.':'Defining how execution records can be collected and used in reviews.',
