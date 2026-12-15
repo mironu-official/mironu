@@ -1,54 +1,726 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="미로누의 정보보호 통합플랫폼은 자산과 위험 평가, 조치 계획, 증적과 월별 이행 실적을 연결합니다.">
-  <meta name="theme-color" content="#f5f7ff">
-  <title>정보보호 통합플랫폼 | 미로누</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../platform.css">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('site-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-  <script src="../site.config.js" defer></script>
-  <script src="../script.js" defer></script>
-  <script src="../preferences.js" defer></script>
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://mironu.com/products/">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../favicon.svg">
+  <title>정보보호 업무 통합플랫폼 — 미로누 (MIRONU)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="40541912fa9ce1b3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-highlight': '#BBF7FA',
+        'brand-navy': '#090D24',
+        'brand-blue': '#3040CD',
+        'brand-violet': '#6424B8',
+        'brand-cyan': '#006689',
+        'brand-teal': '#006A67',
+        'light-success': '#1F7A4C',
+        'light-warning': '#B45309',
+        'light-primary': '#0C20B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3040CD',
+        'light-on-primary-container': '#BEC3FF',
+        'light-secondary': '#006A67',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A0F1EC',
+        'light-on-secondary-container': '#10706D',
+        'light-tertiary': '#5200A7',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6B2DBF',
+        'light-on-tertiary-container': '#D7BCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#161A31',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#D5D8F8',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FF',
+        'light-surface-container': '#EDECFF',
+        'light-surface-container-high': '#E5E6FF',
+        'light-surface-container-highest': '#DEE0FF',
+        'light-on-surface': '#161A31',
+        'light-surface-variant': '#E2E1F3',
+        'light-on-surface-variant': '#454654',
+        'light-outline': '#717282',
+        'light-outline-variant': '#C5C5D7',
+        'light-inverse-surface': '#2B2F47',
+        'light-inverse-on-surface': '#F0EFFF',
+        'light-inverse-primary': '#BDC2FF',
+        'dark-success': '#3C8C64',
+        'dark-warning': '#BD6725',
+        'dark-primary': '#BDC2FF',
+        'dark-on-primary': '#00149F',
+        'dark-primary-container': '#3040CD',
+        'dark-on-primary-container': '#BEC3FF',
+        'dark-secondary': '#84D4D0',
+        'dark-on-secondary': '#003735',
+        'dark-secondary-container': '#006A67',
+        'dark-on-secondary-container': '#96E7E2',
+        'dark-tertiary': '#D6BAFF',
+        'dark-on-tertiary': '#430089',
+        'dark-tertiary-container': '#6B2DBF',
+        'dark-on-tertiary-container': '#D7BCFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E1229',
+        'dark-on-background': '#DEE0FF',
+        'dark-surface': '#0E1229',
+        'dark-surface-dim': '#0E1229',
+        'dark-surface-bright': '#343851',
+        'dark-surface-container-lowest': '#080C23',
+        'dark-surface-container-low': '#161A31',
+        'dark-surface-container': '#1A1E36',
+        'dark-surface-container-high': '#252840',
+        'dark-surface-container-highest': '#2F334C',
+        'dark-on-surface': '#DEE0FF',
+        'dark-surface-variant': '#454654',
+        'dark-on-surface-variant': '#C5C5D7',
+        'dark-outline': '#8F8FA0',
+        'dark-outline-variant': '#454654',
+        'dark-inverse-surface': '#DEE0FF',
+        'dark-inverse-on-surface': '#2B2F47',
+        'dark-inverse-primary': '#3D4DD8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '96px',
+        'section-mobile': '56px',
+        'page-margin': '56px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.9px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+        'theme-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'theme-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'theme-switch': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+  <style>
+    :where(body) { word-break: keep-all; }
+    [hidden] { display: none !important; }
+    .spotlight-layer {
+      background: radial-gradient(640px circle at var(--mx, 72%) var(--my, 28%), rgba(65, 223, 215, 0.08), transparent 60%);
+    }
+  </style>
+  <script>
+    if (location.protocol.startsWith('http') && location.pathname.endsWith('/index.html')) {
+      history.replaceState(history.state, '', './' + location.search + location.hash);
+    }
+  </script>
 </head>
-<body data-page="products" data-title-ko="정보보호 통합플랫폼" data-title-en="Information Security Platform">
-  <a class="skip" href="#main">본문으로 바로가기</a>
-  <header class="header">
-    <a class="brand" href="../" aria-label="홈"><span class="brand-wordmark" aria-hidden="true"></span><span class="brand-name" data-company>미로누</span></a>
-    <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation">메뉴 <span>＋</span></button>
-    <nav id="navigation" aria-label="주 메뉴"><a href="../company/">회사 소개</a><a href="../products/" aria-current="page">보안 플랫폼</a><a href="../consulting/">보안 컨설팅</a><a href="../approach/">수행 방식</a><a href="../lab/">LAB</a><a class="nav-contact" href="../contact/">도입 문의 <span>↗</span></a></nav>
-    <div class="preferences">
-      <button class="theme-toggle preference-icon" type="button" aria-label="다크 모드로 변경" title="다크 모드로 변경">
-        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14A8.6 8.6 0 0 1 10 3.5 8.6 8.6 0 1 0 20.5 14Z"/></svg>
-      </button>
-      <span class="preference-divider" aria-hidden="true"></span>
-      <button class="language-toggle preference-icon" type="button" aria-label="Switch to English" title="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="language-code">KR</span></button>
+<body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body transition-colors duration-theme-switch ease-theme-switch relative">
+  <div class="spotlight-layer pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+
+  <!-- Minimal Floating Top Bar (Shell Parity with Home) -->
+  <header class="sticky top-0 z-40 border-b border-dark-outline-variant bg-brand-navy/95 backdrop-blur-sm text-dark-on-surface">
+    <div class="max-w-[1280px] mx-auto px-page-margin h-20 flex items-center justify-between gap-lg">
+      <a href="../" aria-label="미로누 홈" class="inline-flex items-center gap-sm shrink-0">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNDYiIGhlaWdodD0iMzcwIiB2aWV3Qm94PSIwIDAgMzQ2IDM3MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJicmFuZCIgeDE9IjAiIHkxPSIxIiB4Mj0iMC44NiIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzc5MDBmZiIvPjxzdG9wIG9mZnNldD0iMC40NiIgc3RvcC1jb2xvcj0iIzMwNDBmYSIvPjxzdG9wIG9mZnNldD0iMC43MiIgc3RvcC1jb2xvcj0iIzAwOGVmMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwZDNkNCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJkYXJrIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzExMTYyZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDkxYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMjQgLTIwNykiPjxnIGZpbGw9InVybCgjYnJhbmQpIj4KPHBhdGggZD0iTSAxODMsNTM2IEwgMTUxLDUxNyBRIDEzNCw1MDcgMTM0LDQ5MCBMIDEzNCwzNjQgUSAxMzQsMzQzIDE1MiwzMzEgTCAyNjgsMjYxIFEgMjg2LDI1MCAzMDMsMjYwIEwgMzM4LDI4MCBRIDM0NSwyODUgMzUyLDI3OSBMIDM5NCwyNDkgTCAzNzYsMjM2IFEgMzY5LDIzMCAzNzgsMjI2IEwgNDQzLDIxNyBRIDQ1OCwyMTUgNDU5LDIzMCBMIDQ1OSwyODIgUSA0NTksMjk1IDQ0OSwyODkgTCA0MjksMjc0IEwgMzU4LDMyMyBRIDM0MSwzMzUgMzI0LDMyNSBMIDMwMCwzMTIgUSAyODYsMzA0IDI3MywzMTIgTCAxOTgsMzU3IFEgMTgzLDM2NiAxODMsMzgzIFoiLz4KPHBhdGggZD0iTSAyMTcsNTMxIEwgMjE3LDQwNSBRIDIxNywzODYgMjMzLDM3NiBMIDI3MywzNTEgUSAyODcsMzQyIDMwMSwzNTAgTCAzMjksMzY2IFEgMzQzLDM3NCAzNTYsMzY2IEwgNDA5LDMyOCBRIDQyNywzMTYgNDQ0LDMyNiBRIDQ2MCwzMzUgNDYwLDM1NCBMIDQ2MCw0NzQgUSA0NjAsNDkyIDQ0NSw1MDAgTCA0MDYsNTE4IEwgNDA2LDQwMSBRIDQwNiwzODEgMzkwLDM3NSBRIDM3OCwzNzAgMzY1LDM3OCBMIDI4MSw0MjcgUSAyNjYsNDM2IDI2Niw0NTQgTCAyNjYsNTA2IFoiLz4KPHBhdGggZD0iTSAzMDMsNTQ5IEwgMzAzLDQ2MCBRIDMwMyw0NDkgMzEyLDQ0NCBMIDM1NSw0MTYgUSAzNzAsNDA3IDM3MCw0MjUgTCAzNzAsNTMzIEwgMzI2LDU2MCBRIDMwMyw1NzIgMzAzLDU0OSBaIi8+CjwvZz48L2c+PC9zdmc+" alt class="w-7 h-7 object-contain" aria-hidden="true" data-stitch-original-src="41b886f8549a3ab6===../../images/mironu-symbol.svg">
+        <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-tight text-dark-on-surface">mironu</span>
+      </a>
+
+      <nav aria-label="주 메뉴" class="flex items-center gap-xl ml-auto">
+        <a href="../approach/" class="text-label-lg text-dark-on-surface-variant hover:text-accent-highlight transition-colors" data-i18n="navArch">업무 설계</a>
+        <a href="../products/" aria-current="page" class="text-label-lg text-accent-highlight font-semibold transition-colors" data-i18n="navProducts">보안 플랫폼</a>
+        <a href="../lab/" class="text-label-lg text-dark-on-surface-variant hover:text-accent-highlight transition-colors">MIRONU LAB</a>
+        <a href="../contact/" class="inline-flex items-center gap-sm px-md py-sm rounded-full bg-accent-highlight text-brand-navy font-label text-label-lg hover:opacity-90 transition-opacity">
+          <span data-i18n="navContact">도입 문의</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-xs pl-md border-l border-dark-outline-variant">
+        <button id="theme-toggle" type="button" aria-label="다크 모드로 전환" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[20px] dark:hidden" aria-hidden="true">dark_mode</span>
+          <span class="material-symbols-outlined text-[20px] hidden dark:inline-block" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="main">
-<section class="section-wrap mnBlock mnPage"><div class="mnKicker">MIRONU / PLATFORM</div><h1>정보보호 통합플랫폼</h1><p>자산별 위험을 평가하고 담당자를 지정한 뒤, 이행 증적과 실적을 같은 기준으로 관리하는 ISMS 업무 플랫폼을 개발하고 있습니다.</p><div class="matrix"><div class="mnKicker">PLATFORM WORKSPACE</div><details name="PLATFORM WORKSPACE" open><summary><small>01</small><b>계정과 접근권한</b></summary><p>계정 부여·변경·회수 요청을 결재 기록과 연결해 권한 이력을 확인합니다.</p></details><details name="PLATFORM WORKSPACE"><summary><small>02</small><b>개인정보 흐름도와 흐름표</b></summary><p>수집부터 파기까지 처리 단계별로 항목과 담당 부서를 대조합니다.</p></details><details name="PLATFORM WORKSPACE"><summary><small>03</small><b>인증과 실태평가</b></summary><p>공통 증적을 기준으로 ISMS-P와 ISO 27001의 관련 요구사항을 함께 검토합니다.</p></details></div><div class="mnFlow">
- <div class="mnSteps" role="group" aria-label="ISMS">
-  <button type="button" aria-pressed="true" aria-controls="stage1"><small>01</small>자산과 위험 평가</button>
-  <button type="button" aria-pressed="false" aria-controls="stage2"><small>02</small>조치 계획 수립</button>
-  <button type="button" aria-pressed="false" aria-controls="stage3"><small>03</small>증적과 검토</button>
-  <button type="button" aria-pressed="false" aria-controls="stage4"><small>04</small>월별 이행 실적</button>
- </div>
- <div class="mnPanel" aria-live="polite">
-  <div class="mnCaption"><strong>정보보호 계획</strong><small>가상 업무 예시</small></div>
-  <div id="stage1"><h3>인사 시스템의 권한 검토</h3><p>부서 이동 후에도 이전 업무 권한이 남을 수 있습니다. 해당 자산에 연결된 위험과 관리 기준을 함께 확인합니다.</p><dl><dt>관리 자산</dt><dd>인사 시스템</dd><dt>검토 항목</dt><dd>인사이동 시 접근권한 변경</dd></dl></div>
-  <div id="stage2" hidden><h3>담당자와 기한 지정</h3><p>인사이동 명단과 현재 권한을 대조하는 업무를 계획에 넣고 담당 부서와 완료 기한을 정합니다.</p><dl><dt>담당 부서</dt><dd>정보시스템 운영팀</dd><dt>완료 기한</dt><dd>6월 30일</dd></dl></div>
-  <div id="stage3" hidden><h3>조치 결과와 증적 확인</h3><p>담당자가 권한 변경 내역을 등록합니다. 검토자는 조치 내용을 확인하고 판단 근거를 남깁니다.</p><dl><dt>완료 증적</dt><dd>접근권한 검토 기록</dd><dt>검토 결과</dt><dd>6월 24일 완료</dd></dl></div>
-  <div id="stage4" hidden><h3>6월에 마친 과제 확인</h3><p>권한 검토 과제는 완료일 기준으로 6월 실적에 포함됩니다. 다시 열린 과제는 완료 건수에서 빠집니다.</p><dl><dt>전체 관리대상</dt><dd>20건</dd><dt>6월 완료</dt><dd>5건 · 25%</dd></dl></div>
- </div>
-</div>
-<a class="mnMore" href="../products/policy-management/">보안 정책·이행 관리 <span>→</span></a><div class="mnLinks"><a class="mnBtn" href="../contact/?topic=software">도입 문의 <span>↗</span></a><a href="../approach/">수행 방식 <span>→</span></a></div></section>
-  </main>
-  <footer class="section-wrap"><a class="brand" href="../"><span class="brand-wordmark" aria-hidden="true"></span><span class="brand-name" data-company>미로누</span></a><p>Make Ideas Real.</p><small>© <span id="year">2026</span> <span data-company>미로누</span>. All rights reserved.</small><a href="#">맨 위로 ↑</a></footer>
+  <main>
+    <!-- 1. Deep Midnight Navy Platform Hero with Interactive Governance Topology -->
+    <section class="relative overflow-hidden bg-brand-navy text-dark-on-surface border-b border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-xl">
+            <span class="font-mono text-label-sm tracking-widest text-accent-highlight uppercase">MIRONU / PLATFORM</span>
 
-</body>
-</html>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-dark-on-surface text-balance" data-i18n="heroTitle">
+              정보보호 업무<br>통합플랫폼
+            </h1>
+
+            <p data-design-text-token="body-lg" class="text-body-lg text-dark-on-surface-variant max-w-prose" data-i18n="heroDesc">
+              정보시스템 계정·접근권한 관리부터 개인정보 흐름도·흐름표, 자산평가·결재 연계까지 정보보호 실무와 증적을 하나의 흐름으로 통합합니다.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-md pt-xs">
+              <a href="#platform-hub" class="inline-flex items-center gap-md px-xl py-md rounded-full bg-accent-highlight text-brand-navy font-label text-label-lg hover:opacity-90 transition-opacity">
+                <span data-i18n="ctaPolicy">플랫폼 기능 살펴보기</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="../contact/?topic=software" class="inline-flex items-center gap-sm px-lg py-md rounded-full border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:border-accent-highlight hover:text-accent-highlight transition-colors">
+                <span data-i18n="ctaDemo">도입 문의</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Governance Communication Stage -->
+          <div class="lg:col-span-6 flex flex-col gap-md">
+            <div id="topology-stage" class="relative min-h-[300px] rounded-xl border border-dark-outline-variant bg-dark-surface-container-lowest/70 p-lg overflow-hidden">
+              <canvas id="topology-canvas" class="w-full h-[216px] block cursor-pointer" aria-hidden="true"></canvas>
+              <div class="pt-md border-t border-dark-outline-variant flex flex-col gap-xs">
+                <span id="topo-node-kicker" class="font-mono text-label-sm text-accent-highlight">NODE 01 · ACCOUNT &amp; ACCESS</span>
+                <p id="topo-node-desc" class="text-body-md text-dark-on-surface">정보시스템 계정 부여·변경·회수 승인 시 서식별 관리대장이 자동 누적됩니다.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-md">
+              <button type="button" data-topo="0" class="topo-pill text-left p-md rounded-md border border-accent-highlight bg-dark-surface-container text-dark-on-surface transition-colors">
+                <span class="font-mono text-label-sm text-accent-highlight block">01</span>
+                <span class="font-title text-title-md">계정·접근권한</span>
+              </button>
+              <button type="button" data-topo="1" class="topo-pill text-left p-md rounded-md border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">
+                <span class="font-mono text-label-sm text-dark-on-surface-variant block">02</span>
+                <span class="font-title text-title-md">개인정보 흐름</span>
+              </button>
+              <button type="button" data-topo="2" class="topo-pill text-left p-md rounded-md border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">
+                <span class="font-mono text-label-sm text-dark-on-surface-variant block">03</span>
+                <span class="font-title text-title-md">다중 인증</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Single-Viewport Interactive Platform Hub (Tabbed Workspace) -->
+    <section id="platform-hub" class="max-w-[1280px] mx-auto px-page-margin py-2xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-lg pb-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-xs">
+          <span class="font-mono text-label-sm text-light-primary dark:text-accent-highlight uppercase">PLATFORM WORKSPACE</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface dark:text-dark-on-surface">
+            정보보호 업무 설계와 이행 관리
+          </h2>
+        </div>
+
+        <!-- Primary Hub Tabs -->
+        <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="플랫폼 핵심 기능 탭">
+          <button type="button" role="tab" aria-selected="true" data-hub="0" class="hub-tab px-lg py-sm rounded-full bg-light-primary dark:bg-accent-highlight text-light-on-primary dark:text-brand-navy font-label text-label-lg transition-colors">01 업무 흐름</button>
+          <button type="button" role="tab" aria-selected="false" data-hub="1" class="hub-tab px-lg py-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg hover:border-light-primary transition-colors">02 핵심 모듈 · 개인정보 흐름</button>
+          <button type="button" role="tab" aria-selected="false" data-hub="2" class="hub-tab px-lg py-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg hover:border-light-primary transition-colors">03 인증·실태 매핑</button>
+        </div>
+      </div>
+
+      <!-- Hub Panel 0: 4-Step ISMS Workflow (Compact Single-Screen Fit) -->
+      <div id="hub-panel-0" class="hub-panel pt-xl flex flex-col gap-xl">
+        <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-light-outline-variant dark:border-dark-outline-variant" role="tablist" aria-label="플랫폼 4단계 업무 흐름">
+          <button type="button" role="tab" aria-selected="true" data-step="0" class="step-btn text-left py-md pr-md border-b-2 border-light-primary dark:border-accent-highlight transition-colors">
+            <span class="font-mono text-label-sm text-light-primary dark:text-accent-highlight block mb-xs">01</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">자산과 위험 평가</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-step="1" class="step-btn text-left py-md px-md border-b-2 border-transparent opacity-80 hover:opacity-100 transition-opacity">
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-xs">02</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">조치 계획 수립</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-step="2" class="step-btn text-left py-md px-md border-b-2 border-transparent opacity-80 hover:opacity-100 transition-opacity">
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-xs">03</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">증적과 검토</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-step="3" class="step-btn text-left py-md pl-md border-b-2 border-transparent opacity-80 hover:opacity-100 transition-opacity">
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-xs">04</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">월별 이행 실적</span>
+          </button>
+        </div>
+
+        <div id="step-stage" class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start transition-opacity duration-surface-enter">
+          <div class="lg:col-span-7 flex flex-col gap-md">
+            <span id="step-kicker" class="font-mono text-label-sm text-light-primary dark:text-accent-highlight">정보보호 계획 · 실무 업무 예시</span>
+            <h3 id="step-title" class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface">정보시스템 계정 및 접근권한 검토</h3>
+            <p id="step-desc" class="text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+              시스템별 계정 부여·변경·회수 이력을 대조하고, 불필요한 접근권한과 연결된 자산 위험·통제 기준을 함께 점검합니다.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-t border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="py-md flex items-center justify-between gap-md">
+              <span id="step-m1-label" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">관리 대상</span>
+              <span id="step-m1-val" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">주요 정보시스템 계정</span>
+            </div>
+            <div class="py-md flex items-center justify-between gap-md">
+              <span id="step-m2-label" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">검토 항목</span>
+              <span id="step-m2-val" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">접근권한 부여·회수 적절성</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hub Panel 1: Core Modules & Personal Info Flow Diagram/Table -->
+      <div id="hub-panel-1" class="hub-panel pt-xl" hidden>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+          <article class="p-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-sm">
+            <span class="font-mono text-label-sm text-light-primary dark:text-accent-highlight">01 · ACCOUNT &amp; ACCESS</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">계정·접근권한 승인</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">정보시스템 계정 부여·변경·회수 결재와 연계해 서식별 관리대장을 자동 누적합니다.</p>
+          </article>
+
+          <article class="p-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-sm">
+            <span class="font-mono text-label-sm text-light-primary dark:text-accent-highlight">02 · PRIVACY FLOW</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">개인정보 흐름도·흐름표</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">수집·이용·제공·파기 단계별 개인정보 흐름도와 흐름표를 데이터 기반으로 통합 관리합니다.</p>
+          </article>
+
+          <article class="p-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-sm">
+            <span class="font-mono text-label-sm text-light-primary dark:text-accent-highlight">03 · RISK &amp; BIA</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">자산평가 · BIA · 내부감사</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">자산관리 평가, 업무연속성 영향평가(BIA), 재검토 결정 사유와 내부감사를 하나로 잇습니다.</p>
+          </article>
+
+          <article class="p-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-sm">
+            <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">04 · SOLUTION MAP</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">보안솔루션 맵 현행화</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">도입된 보안솔루션 현황과 보호대상 자산 연결 맵을 상시 최신 상태로 유지합니다.</p>
+          </article>
+
+          <article class="p-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-sm">
+            <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">05 · EDU &amp; VENDOR</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">교육 · 훈련 · 외부자 계약</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">임직원 정보보호 교육·모의훈련 실적과 외부자 계약·수탁사 점검 이력을 통합 관리합니다.</p>
+          </article>
+
+          <article class="p-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-sm">
+            <span class="font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">06 · SINGLE REPORT</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">화면·보고서 단일 버전</h3>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">증적과 작성 이력을 관리하며 화면과 보고서가 항상 같은 버전의 데이터를 사용합니다.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Hub Panel 2: Multi-Standard Filterable Mapping -->
+      <div id="hub-panel-2" class="hub-panel pt-xl flex flex-col gap-lg" hidden>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">단일 운영 데이터로 인증별 평가 기준과 증적을 동시에 대응합니다.</p>
+          <div class="flex flex-wrap items-center gap-xs" role="group" aria-label="인증 기준 필터">
+            <button type="button" data-std="all" class="std-btn px-md py-sm rounded-full bg-light-primary dark:bg-accent-highlight text-light-on-primary dark:text-brand-navy font-mono text-label-sm">ALL</button>
+            <button type="button" data-std="isms" class="std-btn px-md py-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm">ISMS-P</button>
+            <button type="button" data-std="iso" class="std-btn px-md py-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm">ISO-27001</button>
+            <button type="button" data-std="public" class="std-btn px-md py-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm">관리실태 평가</button>
+          </div>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-t border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div data-tags="isms iso public" class="std-row py-md grid grid-cols-1 md:grid-cols-12 gap-md items-center">
+            <span class="md:col-span-3 font-mono text-label-sm text-light-primary dark:text-accent-highlight">ACCESS &amp; APPROVAL</span>
+            <strong class="md:col-span-5 font-title text-title-md text-light-on-surface dark:text-dark-on-surface">정보시스템 계정·접근권한 부여/회수 및 결재 이력</strong>
+            <span class="md:col-span-4 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant md:text-right">ISMS-P · ISO-27001 · 관리실태</span>
+          </div>
+          <div data-tags="isms public" class="std-row py-md grid grid-cols-1 md:grid-cols-12 gap-md items-center">
+            <span class="md:col-span-3 font-mono text-label-sm text-light-primary dark:text-accent-highlight">PRIVACY FLOW</span>
+            <strong class="md:col-span-5 font-title text-title-md text-light-on-surface dark:text-dark-on-surface">개인정보 흐름도·흐름표 현행화 및 처리방침 연계</strong>
+            <span class="md:col-span-4 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant md:text-right">ISMS-P · 관리실태</span>
+          </div>
+          <div data-tags="isms iso" class="std-row py-md grid grid-cols-1 md:grid-cols-12 gap-md items-center">
+            <span class="md:col-span-3 font-mono text-label-sm text-light-secondary dark:text-dark-secondary">BIA &amp; ASSET</span>
+            <strong class="md:col-span-5 font-title text-title-md text-light-on-surface dark:text-dark-on-surface">자산관리 평가 및 업무연속성 영향평가(BIA)</strong>
+            <span class="md:col-span-4 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant md:text-right">ISMS-P · ISO-27001</span>
+          </div>
+          <div data-tags="isms iso public" class="std-row py-md grid grid-cols-1 md:grid-cols-12 gap-md items-center">
+            <span class="md:col-span-3 font-mono text-label-sm text-light-tertiary dark:text-dark-tertiary">AUDIT &amp; VENDOR</span>
+            <strong class="md:col-span-5 font-title text-title-md text-light-on-surface dark:text-dark-on-surface">보안솔루션 맵 · 교육/훈련 · 외부자 계약 및 내부감사</strong>
+            <span class="md:col-span-4 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant md:text-right">ISMS-P · ISO-27001 · 관리실태</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Next-Step Routing Strip -->
+    <section class="bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <a href="../company/" class="p-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:border-light-primary dark:hover:border-accent-highlight transition-colors flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-mono text-label-sm text-light-primary dark:text-accent-highlight">COMPANY</span>
+              <strong class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">미로누 회사 소개</strong>
+            </div>
+            <span class="font-mono text-title-lg text-light-primary dark:text-accent-highlight">→</span>
+          </a>
+
+          <a href="../approach/" class="p-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:border-light-primary dark:hover:border-accent-highlight transition-colors flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">METHODOLOGY</span>
+              <strong class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">수행 방식 살펴보기</strong>
+            </div>
+            <span class="font-mono text-title-lg text-light-secondary dark:text-dark-secondary">→</span>
+          </a>
+
+          <a href="../contact/?topic=software" class="p-lg rounded-lg border border-light-primary dark:border-accent-highlight bg-light-primary dark:bg-accent-highlight text-light-on-primary dark:text-brand-navy hover:opacity-90 transition-opacity flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-mono text-label-sm opacity-85">CONSULTATION</span>
+              <strong class="font-title text-title-lg">플랫폼 도입 문의</strong>
+            </div>
+            <span class="font-mono text-title-lg">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Enterprise Global Footer (Shell Parity with Home) -->
+  <footer class="bg-brand-navy text-dark-on-surface border-t border-dark-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin py-2xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2xl pb-2xl border-b border-dark-outline-variant">
+        <div class="md:col-span-5 flex flex-col gap-md">
+          <a href="../" aria-label="미로누 홈" class="inline-flex items-center gap-sm w-fit">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNDYiIGhlaWdodD0iMzcwIiB2aWV3Qm94PSIwIDAgMzQ2IDM3MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJicmFuZCIgeDE9IjAiIHkxPSIxIiB4Mj0iMC44NiIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzc5MDBmZiIvPjxzdG9wIG9mZnNldD0iMC40NiIgc3RvcC1jb2xvcj0iIzMwNDBmYSIvPjxzdG9wIG9mZnNldD0iMC43MiIgc3RvcC1jb2xvcj0iIzAwOGVmMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwZDNkNCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJkYXJrIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzExMTYyZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDkxYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMjQgLTIwNykiPjxnIGZpbGw9InVybCgjYnJhbmQpIj4KPHBhdGggZD0iTSAxODMsNTM2IEwgMTUxLDUxNyBRIDEzNCw1MDcgMTM0LDQ5MCBMIDEzNCwzNjQgUSAxMzQsMzQzIDE1MiwzMzEgTCAyNjgsMjYxIFEgMjg2LDI1MCAzMDMsMjYwIEwgMzM4LDI4MCBRIDM0NSwyODUgMzUyLDI3OSBMIDM5NCwyNDkgTCAzNzYsMjM2IFEgMzY5LDIzMCAzNzgsMjI2IEwgNDQzLDIxNyBRIDQ1OCwyMTUgNDU5LDIzMCBMIDQ1OSwyODIgUSA0NTksMjk1IDQ0OSwyODkgTCA0MjksMjc0IEwgMzU4LDMyMyBRIDM0MSwzMzUgMzI0LDMyNSBMIDMwMCwzMTIgUSAyODYsMzA0IDI3MywzMTIgTCAxOTgsMzU3IFEgMTgzLDM2NiAxODMsMzgzIFoiLz4KPHBhdGggZD0iTSAyMTcsNTMxIEwgMjE3LDQwNSBRIDIxNywzODYgMjMzLDM3NiBMIDI3MywzNTEgUSAyODcsMzQyIDMwMSwzNTAgTCAzMjksMzY2IFEgMzQzLDM3NCAzNTYsMzY2IEwgNDA5LDMyOCBRIDQyNywzMTYgNDQ0LDMyNiBRIDQ2MCwzMzUgNDYwLDM1NCBMIDQ2MCw0NzQgUSA0NjAsNDkyIDQ0NSw1MDAgTCA0MDYsNTE4IEwgNDA2LDQwMSBRIDQwNiwzODEgMzkwLDM3NSBRIDM3OCwzNzAgMzY1LDM3OCBMIDI4MSw0MjcgUSAyNjYsNDM2IDI2Niw0NTQgTCAyNjYsNTA2IFoiLz4KPHBhdGggZD0iTSAzMDMsNTQ5IEwgMzAzLDQ2MCBRIDMwMyw0NDkgMzEyLDQ0NCBMIDM1NSw0MTYgUSAzNzAsNDA3IDM3MCw0MjUgTCAzNzAsNTMzIEwgMzI2LDU2MCBRIDMwMyw1NzIgMzAzLDU0OSBaIi8+CjwvZz48L2c+PC9zdmc+" alt class="w-7 h-7 object-contain" aria-hidden="true" data-stitch-original-src="41b886f8549a3ab6===../../images/mironu-symbol.svg">
+            <span class="font-display text-title-lg tracking-tight text-dark-on-surface">mironu</span>
+          </a>
+          <p class="font-display text-headline-md text-dark-on-surface">Make Ideas Real.</p>
+          <p class="text-body-md text-dark-on-surface-variant max-w-sm">
+            정보보호 업무 통합플랫폼부터 학습 앱·지식 게임까지, 연구와 실행으로 아이디어를 현실의 소프트웨어로 구현합니다.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <span class="font-mono text-label-sm text-accent-highlight uppercase mb-xs">PLATFORM</span>
+          <a href="../products/" class="text-body-md text-accent-highlight font-medium">보안 플랫폼</a>
+          <a href="../approach/" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">업무 설계</a>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-sm">
+          <span class="font-mono text-label-sm text-accent-highlight uppercase mb-xs">STUDIO &amp; LAB</span>
+          <a href="../company/" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">회사 소개</a>
+          <a href="../lab/" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">MIRONU LAB</a>
+          <a href="https://sodam.mironu.com/" target="_blank" rel="noopener noreferrer" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">소담 시리즈 ↗</a>
+          <a href="../lab/" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">원소·화학 컨텐츠</a>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-sm">
+          <span class="font-mono text-label-sm text-accent-highlight uppercase mb-xs">GOVERNANCE &amp; CONTACT</span>
+          <p class="text-body-sm text-dark-on-surface-variant">ISMS-P · ISO-27001 · 공공 관리실태 평가 대응</p>
+          <p class="text-body-sm text-dark-on-surface-variant">고객 데이터 비공개 원칙 준수</p>
+          <a href="../contact/" class="inline-flex items-center gap-sm mt-xs px-md py-sm rounded-full bg-accent-highlight text-brand-navy font-label text-label-lg w-fit hover:opacity-90 transition-opacity">
+            <span>프로젝트 · 도입 문의</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+        <small class="font-mono text-label-sm text-dark-on-surface-variant">© 2026 미로누 (MIRONU). All rights reserved.</small>
+        <a href="#" class="font-mono text-label-sm text-accent-highlight hover:underline">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+
+      try {
+        if (localStorage.getItem('mironu-theme') === 'dark') {
+          root.classList.add('dark');
+        }
+      } catch (e) {}
+
+      themeBtn.addEventListener('click', function () {
+        const isDark = root.classList.toggle('dark');
+        try {
+          localStorage.setItem('mironu-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      document.addEventListener('pointermove', function (e) {
+        root.style.setProperty('--mx', e.clientX + 'px');
+        root.style.setProperty('--my', e.clientY + 'px');
+      });
+
+      // Interactive Platform Governance Topology Canvas
+      const topoCanvas = document.getElementById('topology-canvas');
+      const topoCtx = topoCanvas.getContext('2d');
+      const topoKicker = document.getElementById('topo-node-kicker');
+      const topoDesc = document.getElementById('topo-node-desc');
+      const topoPills = document.querySelectorAll('.topo-pill');
+      let activeTopo = 0;
+      let tTick = 0;
+
+      const topoNodes = [
+        { x: 0.20, y: 0.28, label: 'ACCOUNT', kicker: 'NODE 01 · ACCOUNT & ACCESS', desc: '정보시스템 계정 부여·변경·회수 승인 시 서식별 관리대장이 자동 누적됩니다.' },
+        { x: 0.50, y: 0.20, label: 'PRIVACY FLOW', kicker: 'NODE 02 · PRIVACY FLOW', desc: '수집·이용·제공·파기 단계별 개인정보 흐름도와 흐름표를 데이터로 관리합니다.' },
+        { x: 0.80, y: 0.30, label: 'ISMS / ISO', kicker: 'NODE 03 · MULTI-STANDARD', desc: '누적된 운영 데이터로 ISMS-P·ISO-27001·실태 평가에 동시 대응합니다.' },
+        { x: 0.34, y: 0.72, label: 'BIA / AUDIT', kicker: 'NODE 04 · RISK & BIA', desc: '자산평가·업무연속성 영향평가(BIA)·솔루션 맵이 내부감사와 연동됩니다.' },
+        { x: 0.66, y: 0.72, label: 'EDU / VENDOR', kicker: 'NODE 05 · OPERATIONS', desc: '정보보호 교육·훈련과 외부자 계약·수탁사 점검 이력이 통합 관리됩니다.' }
+      ];
+      const topoEdges = [[0, 1], [1, 2], [0, 3], [3, 4], [4, 2], [1, 3], [1, 4]];
+
+      function resizeTopo() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = topoCanvas.clientWidth || 500;
+        const h = topoCanvas.clientHeight || 280;
+        topoCanvas.width = Math.round(w * dpr);
+        topoCanvas.height = Math.round(h * dpr);
+        topoCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeTopo();
+      window.addEventListener('resize', resizeTopo);
+
+      function selectTopo(idx) {
+        activeTopo = idx % topoNodes.length;
+        const n = topoNodes[activeTopo];
+        topoKicker.textContent = n.kicker;
+        topoDesc.textContent = n.desc;
+        topoPills.forEach(function (p, i) {
+          const on = i === (activeTopo % 3);
+          p.classList.toggle('border-accent-highlight', on);
+          p.classList.toggle('bg-dark-surface-container', on);
+          p.classList.toggle('text-dark-on-surface', on);
+          p.classList.toggle('border-dark-outline-variant', !on);
+          p.classList.toggle('bg-dark-surface-container-low', !on);
+          p.classList.toggle('text-dark-on-surface-variant', !on);
+        });
+      }
+
+      topoPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          selectTopo(Number(pill.getAttribute('data-topo')));
+        });
+      });
+
+      topoCanvas.addEventListener('click', function () {
+        selectTopo((activeTopo + 1) % topoNodes.length);
+      });
+
+      function drawTopo() {
+        const w = topoCanvas.clientWidth || 500;
+        const h = topoCanvas.clientHeight || 280;
+        topoCtx.clearRect(0, 0, w, h);
+        tTick += 0.025;
+
+        // Draw edges with animated data packets
+        topoEdges.forEach(function (edge, idx) {
+          const a = topoNodes[edge[0]];
+          const b = topoNodes[edge[1]];
+          const ax = a.x * w, ay = a.y * h;
+          const bx = b.x * w, by = b.y * h;
+          const isLinked = edge[0] === activeTopo || edge[1] === activeTopo;
+
+          topoCtx.beginPath();
+          topoCtx.moveTo(ax, ay);
+          topoCtx.lineTo(bx, by);
+          topoCtx.strokeStyle = isLinked ? 'rgba(187, 247, 250, 0.55)' : 'rgba(189, 194, 255, 0.22)';
+          topoCtx.lineWidth = isLinked ? 1.8 : 1;
+          topoCtx.stroke();
+
+          const prog = (tTick * 0.45 + idx * 0.23) % 1;
+          const px = ax + (bx - ax) * prog;
+          const py = ay + (by - ay) * prog;
+          topoCtx.beginPath();
+          topoCtx.arc(px, py, isLinked ? 3 : 2, 0, Math.PI * 2);
+          topoCtx.fillStyle = isLinked ? '#BBF7FA' : '#BDC2FF';
+          topoCtx.fill();
+        });
+
+        // Draw nodes
+        topoNodes.forEach(function (n, idx) {
+          const nx = n.x * w, ny = n.y * h;
+          const active = idx === activeTopo;
+          topoCtx.beginPath();
+          topoCtx.arc(nx, ny, active ? 11 : 7, 0, Math.PI * 2);
+          topoCtx.fillStyle = active ? '#BBF7FA' : '#3040CD';
+          topoCtx.fill();
+          topoCtx.lineWidth = 2;
+          topoCtx.strokeStyle = active ? '#FFFFFF' : '#BDC2FF';
+          topoCtx.stroke();
+
+          topoCtx.font = '500 11px "Spline Sans Mono", monospace';
+          topoCtx.fillStyle = active ? '#BBF7FA' : '#C5C5D7';
+          topoCtx.textAlign = 'center';
+          topoCtx.fillText(n.label, nx, ny + 24);
+        });
+
+        requestAnimationFrame(drawTopo);
+      }
+      drawTopo();
+
+      // Primary Platform Hub Tabs (Single-Viewport Switcher)
+      const hubTabs = document.querySelectorAll('.hub-tab');
+      const hubPanels = document.querySelectorAll('.hub-panel');
+      hubTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const idx = Number(tab.getAttribute('data-hub'));
+          hubTabs.forEach(function (t, i) {
+            const on = i === idx;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.classList.toggle('bg-light-primary', on);
+            t.classList.toggle('dark:bg-accent-highlight', on);
+            t.classList.toggle('text-light-on-primary', on);
+            t.classList.toggle('dark:text-brand-navy', on);
+            t.classList.toggle('border', !on);
+            t.classList.toggle('border-light-outline-variant', !on);
+            t.classList.toggle('dark:border-dark-outline-variant', !on);
+            t.classList.toggle('text-light-on-surface-variant', !on);
+            t.classList.toggle('dark:text-dark-on-surface-variant', !on);
+          });
+          hubPanels.forEach(function (panel, i) {
+            panel.hidden = i !== idx;
+          });
+        });
+      });
+
+      // 4-Step Workflow Tabs (IT System Account & Access Control Flow)
+      const steps = [
+        {
+          kicker: '정보보호 계획 · 실무 업무 예시',
+          title: '정보시스템 계정 및 접근권한 검토',
+          desc: '시스템별 계정 부여·변경·회수 이력을 대조하고, 불필요한 접근권한과 연결된 자산 위험·통제 기준을 함께 점검합니다.',
+          m1l: '관리 대상', m1v: '주요 정보시스템 계정',
+          m2l: '검토 항목', m2v: '접근권한 부여·회수 적절성'
+        },
+        {
+          kicker: '정보보호 계획 · 실무 업무 예시',
+          title: '담당자와 기한 지정',
+          desc: '계정 현황과 결재 승인 내역을 대조하는 업무를 계획에 넣고, 담당 부서와 완료 기한을 지정합니다.',
+          m1l: '담당 부서', m1v: '정보시스템 운영팀',
+          m2l: '완료 기한', m2v: '6월 30일'
+        },
+        {
+          kicker: '정보보호 계획 · 실무 업무 예시',
+          title: '조치 결과와 증적 확인',
+          desc: '담당자가 계정·권한 정비 내역을 등록하면 검토자가 조치 내용을 확인하고 서식별 관리대장에 기록을 남깁니다.',
+          m1l: '완료 증적', m1v: '시스템 접근권한 검토 대장',
+          m2l: '검토 결과', m2v: '6월 24일 완료'
+        },
+        {
+          kicker: '정보보호 계획 · 실무 업무 예시',
+          title: '6월에 마친 과제 확인',
+          desc: '완료일 기준으로 6월 이행 실적에 반영되며, 재검토가 필요한 과제는 사유와 함께 이력이 보존됩니다.',
+          m1l: '전체 관리대상', m1v: '20건',
+          m2l: '6월 완료', m2v: '5건 · 25%'
+        }
+      ];
+
+      const stepBtns = document.querySelectorAll('.step-btn');
+      const stepStage = document.getElementById('step-stage');
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = Number(btn.getAttribute('data-step'));
+          const data = steps[idx];
+          stepStage.style.opacity = '0';
+          setTimeout(function () {
+            document.getElementById('step-kicker').textContent = data.kicker;
+            document.getElementById('step-title').textContent = data.title;
+            document.getElementById('step-desc').textContent = data.desc;
+            document.getElementById('step-m1-label').textContent = data.m1l;
+            document.getElementById('step-m1-val').textContent = data.m1v;
+            document.getElementById('step-m2-label').textContent = data.m2l;
+            document.getElementById('step-m2-val').textContent = data.m2v;
+            stepStage.style.opacity = '1';
+          }, 120);
+
+          stepBtns.forEach(function (b) {
+            const active = Number(b.getAttribute('data-step')) === idx;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('dark:border-accent-highlight', active);
+            b.classList.toggle('border-transparent', !active);
+            b.classList.toggle('opacity-80', !active);
+          });
+        });
+      });
+
+      // Multi-standard Compliance Filter
+      const stdBtns = document.querySelectorAll('.std-btn');
+      const stdRows = document.querySelectorAll('.std-row');
+      stdBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-std');
+          stdBtns.forEach(function (b) {
+            const on = b === btn;
+            b.classList.toggle('bg-light-primary', on);
+            b.classList.toggle('dark:bg-accent-highlight', on);
+            b.classList.toggle('text-light-on-primary', on);
+            b.classList.toggle('dark:text-brand-navy', on);
+            b.classList.toggle('border', !on);
+            b.classList.toggle('border-light-outline-variant', !on);
+            b.classList.toggle('dark:border-dark-outline-variant', !on);
+            b.classList.toggle('text-light-on-surface-variant', !on);
+            b.classList.toggle('dark:text-dark-on-surface-variant', !on);
+          });
+          stdRows.forEach(function (row) {
+            const tags = row.getAttribute('data-tags') || '';
+            row.hidden = filter !== 'all' && tags.indexOf(filter) === -1;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

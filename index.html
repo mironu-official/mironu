@@ -1,6 +1,8 @@
 <!DOCTYPE html><html lang="ko" style="--mx: 1267.890625px; --my: 309.734375px;"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://mironu.com/">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
   <title>미로누 (MIRONU) — Make Ideas Real</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="40541912fa9ce1b3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
@@ -187,6 +189,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       transform: translateY(0);
     }
   </style>
+  <script>
+    if (location.protocol.startsWith('http') && location.pathname.endsWith('/index.html')) {
+      history.replaceState(history.state, '', './' + location.search + location.hash);
+    }
+  </script>
 </head>
 <body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body transition-colors duration-theme-switch ease-theme-switch relative">
   <div class="spotlight-layer pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
@@ -194,16 +201,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Minimal Floating Top Bar (Anchored to Dark Kinetic Hero) -->
   <header class="sticky top-0 z-40 border-b border-dark-outline-variant bg-brand-navy/95 backdrop-blur-sm text-dark-on-surface">
     <div class="max-w-[1280px] mx-auto px-page-margin h-20 flex items-center justify-between gap-lg">
-      <a href="./index.html" aria-label="미로누 홈" class="inline-flex items-center gap-sm shrink-0">
+      <a href="./" aria-label="미로누 홈" class="inline-flex items-center gap-sm shrink-0">
         <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNDYiIGhlaWdodD0iMzcwIiB2aWV3Qm94PSIwIDAgMzQ2IDM3MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJicmFuZCIgeDE9IjAiIHkxPSIxIiB4Mj0iMC44NiIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzc5MDBmZiIvPjxzdG9wIG9mZnNldD0iMC40NiIgc3RvcC1jb2xvcj0iIzMwNDBmYSIvPjxzdG9wIG9mZnNldD0iMC43MiIgc3RvcC1jb2xvcj0iIzAwOGVmMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwZDNkNCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJkYXJrIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzExMTYyZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDkxYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMjQgLTIwNykiPjxnIGZpbGw9InVybCgjYnJhbmQpIj4KPHBhdGggZD0iTSAxODMsNTM2IEwgMTUxLDUxNyBRIDEzNCw1MDcgMTM0LDQ5MCBMIDEzNCwzNjQgUSAxMzQsMzQzIDE1MiwzMzEgTCAyNjgsMjYxIFEgMjg2LDI1MCAzMDMsMjYwIEwgMzM4LDI4MCBRIDM0NSwyODUgMzUyLDI3OSBMIDM5NCwyNDkgTCAzNzYsMjM2IFEgMzY5LDIzMCAzNzgsMjI2IEwgNDQzLDIxNyBRIDQ1OCwyMTUgNDU5LDIzMCBMIDQ1OSwyODIgUSA0NTksMjk1IDQ0OSwyODkgTCA0MjksMjc0IEwgMzU4LDMyMyBRIDM0MSwzMzUgMzI0LDMyNSBMIDMwMCwzMTIgUSAyODYsMzA0IDI3MywzMTIgTCAxOTgsMzU3IFEgMTgzLDM2NiAxODMsMzgzIFoiLz4KPHBhdGggZD0iTSAyMTcsNTMxIEwgMjE3LDQwNSBRIDIxNywzODYgMjMzLDM3NiBMIDI3MywzNTEgUSAyODcsMzQyIDMwMSwzNTAgTCAzMjksMzY2IFEgMzQzLDM3NCAzNTYsMzY2IEwgNDA5LDMyOCBRIDQyNywzMTYgNDQ0LDMyNiBRIDQ2MCwzMzUgNDYwLDM1NCBMIDQ2MCw0NzQgUSA0NjAsNDkyIDQ0NSw1MDAgTCA0MDYsNTE4IEwgNDA2LDQwMSBRIDQwNiwzODEgMzkwLDM3NSBRIDM3OCwzNzAgMzY1LDM3OCBMIDI4MSw0MjcgUSAyNjYsNDM2IDI2Niw0NTQgTCAyNjYsNTA2IFoiLz4KPHBhdGggZD0iTSAzMDMsNTQ5IEwgMzAzLDQ2MCBRIDMwMyw0NDkgMzEyLDQ0NCBMIDM1NSw0MTYgUSAzNzAsNDA3IDM3MCw0MjUgTCAzNzAsNTMzIEwgMzI2LDU2MCBRIDMwMyw1NzIgMzAzLDU0OSBaIi8+CjwvZz48L2c+PC9zdmc+" alt class="w-7 h-7 object-contain" aria-hidden="true" data-stitch-original-src="41b886f8549a3ab6===../../images/mironu-symbol.svg">
         <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-tight text-dark-on-surface">mironu</span>
       </a>
 
       <nav aria-label="주 메뉴" class="flex items-center gap-xl ml-auto">
-        <a href="./approach.html" class="text-label-lg text-dark-on-surface-variant hover:text-accent-highlight transition-colors">업무 설계</a>
-        <a href="./products.html" class="text-label-lg text-dark-on-surface-variant hover:text-accent-highlight transition-colors">보안 플랫폼</a>
-        <a href="./lab.html" class="text-label-lg text-dark-on-surface-variant hover:text-accent-highlight transition-colors">MIRONU LAB</a>
-        <a href="./contact.html" class="inline-flex items-center gap-sm px-md py-sm rounded-full bg-accent-highlight text-brand-navy font-label text-label-lg hover:opacity-90 transition-opacity">
+        <a href="./approach/" class="text-label-lg text-dark-on-surface-variant hover:text-accent-highlight transition-colors">업무 설계</a>
+        <a href="./products/" class="text-label-lg text-dark-on-surface-variant hover:text-accent-highlight transition-colors">보안 플랫폼</a>
+        <a href="./lab/" class="text-label-lg text-dark-on-surface-variant hover:text-accent-highlight transition-colors">MIRONU LAB</a>
+        <a href="./contact/" class="inline-flex items-center gap-sm px-md py-sm rounded-full bg-accent-highlight text-brand-navy font-label text-label-lg hover:opacity-90 transition-opacity">
           <span>도입 문의</span>
           <span aria-hidden="true">↗</span>
         </a>
@@ -238,7 +245,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span>보안 업무 설계 살펴보기</span>
                 <span aria-hidden="true">↓</span>
               </a>
-              <a href="./contact.html" class="inline-flex items-center gap-sm px-lg py-md rounded-full border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:border-accent-highlight hover:text-accent-highlight transition-colors">
+              <a href="./contact/" class="inline-flex items-center gap-sm px-lg py-md rounded-full border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:border-accent-highlight hover:text-accent-highlight transition-colors">
                 <span>도입 · 프로젝트 문의</span>
                 <span aria-hidden="true">↗</span>
               </a>
@@ -248,7 +255,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Open Right-Side 3D Particle Morph Stage -->
           <div id="dust-stage" class="lg:col-span-6 relative min-h-[540px] cursor-crosshair select-none">
             <canvas id="particle-canvas" class="absolute inset-0 w-full h-full block" aria-hidden="true" width="568" height="540"></canvas>
-            
+
           </div>
         </div>
       </div>
@@ -346,7 +353,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="lg:col-span-8 divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-t border-b border-light-outline-variant dark:border-dark-outline-variant">
-            <a href="./products.html" class="py-xl flex flex-col md:flex-row md:items-center justify-between gap-md group">
+            <a href="./products/" class="py-xl flex flex-col md:flex-row md:items-center justify-between gap-md group">
               <div class="flex flex-col gap-xs">
                 <span class="font-mono text-label-sm text-light-primary dark:text-accent-highlight">CORE · SECURITY PLATFORM</span>
                 <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-accent-highlight transition-colors">정보보호 업무 통합플랫폼</h3>
@@ -355,7 +362,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-mono text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant group-hover:translate-x-1 transition-transform">→</span>
             </a>
 
-            <a href="./lab.html" class="py-xl flex flex-col md:flex-row md:items-center justify-between gap-md group">
+            <a href="./lab/" class="py-xl flex flex-col md:flex-row md:items-center justify-between gap-md group">
               <div class="flex flex-col gap-xs">
                 <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">MIRONU LAB · LEARNING APPS</span>
                 <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-accent-highlight transition-colors">소담영어 (초등 1~6학년) · 소담 직독직해</h3>
@@ -364,7 +371,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-mono text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant group-hover:translate-x-1 transition-transform">→</span>
             </a>
 
-            <a href="./lab.html" class="py-xl flex flex-col md:flex-row md:items-center justify-between gap-md group">
+            <a href="./lab/" class="py-xl flex flex-col md:flex-row md:items-center justify-between gap-md group">
               <div class="flex flex-col gap-xs">
                 <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary">MIRONU LAB · EDUTAINMENT CONTENTS</span>
                 <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-accent-highlight transition-colors">생활 속 원소 · 화학 지식 컨텐츠</h3>
@@ -383,7 +390,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="max-w-[1280px] mx-auto px-page-margin py-2xl">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-2xl pb-2xl border-b border-dark-outline-variant">
         <div class="md:col-span-5 flex flex-col gap-md">
-          <a href="./index.html" aria-label="미로누 홈" class="inline-flex items-center gap-sm w-fit">
+          <a href="./" aria-label="미로누 홈" class="inline-flex items-center gap-sm w-fit">
             <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNDYiIGhlaWdodD0iMzcwIiB2aWV3Qm94PSIwIDAgMzQ2IDM3MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJicmFuZCIgeDE9IjAiIHkxPSIxIiB4Mj0iMC44NiIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzc5MDBmZiIvPjxzdG9wIG9mZnNldD0iMC40NiIgc3RvcC1jb2xvcj0iIzMwNDBmYSIvPjxzdG9wIG9mZnNldD0iMC43MiIgc3RvcC1jb2xvcj0iIzAwOGVmMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwZDNkNCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJkYXJrIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzExMTYyZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDkxYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMjQgLTIwNykiPjxnIGZpbGw9InVybCgjYnJhbmQpIj4KPHBhdGggZD0iTSAxODMsNTM2IEwgMTUxLDUxNyBRIDEzNCw1MDcgMTM0LDQ5MCBMIDEzNCwzNjQgUSAxMzQsMzQzIDE1MiwzMzEgTCAyNjgsMjYxIFEgMjg2LDI1MCAzMDMsMjYwIEwgMzM4LDI4MCBRIDM0NSwyODUgMzUyLDI3OSBMIDM5NCwyNDkgTCAzNzYsMjM2IFEgMzY5LDIzMCAzNzgsMjI2IEwgNDQzLDIxNyBRIDQ1OCwyMTUgNDU5LDIzMCBMIDQ1OSwyODIgUSA0NTksMjk1IDQ0OSwyODkgTCA0MjksMjc0IEwgMzU4LDMyMyBRIDM0MSwzMzUgMzI0LDMyNSBMIDMwMCwzMTIgUSAyODYsMzA0IDI3MywzMTIgTCAxOTgsMzU3IFEgMTgzLDM2NiAxODMsMzgzIFoiLz4KPHBhdGggZD0iTSAyMTcsNTMxIEwgMjE3LDQwNSBRIDIxNywzODYgMjMzLDM3NiBMIDI3MywzNTEgUSAyODcsMzQyIDMwMSwzNTAgTCAzMjksMzY2IFEgMzQzLDM3NCAzNTYsMzY2IEwgNDA5LDMyOCBRIDQyNywzMTYgNDQ0LDMyNiBRIDQ2MCwzMzUgNDYwLDM1NCBMIDQ2MCw0NzQgUSA0NjAsNDkyIDQ0NSw1MDAgTCA0MDYsNTE4IEwgNDA2LDQwMSBRIDQwNiwzODEgMzkwLDM3NSBRIDM3OCwzNzAgMzY1LDM3OCBMIDI4MSw0MjcgUSAyNjYsNDM2IDI2Niw0NTQgTCAyNjYsNTA2IFoiLz4KPHBhdGggZD0iTSAzMDMsNTQ5IEwgMzAzLDQ2MCBRIDMwMyw0NDkgMzEyLDQ0NCBMIDM1NSw0MTYgUSAzNzAsNDA3IDM3MCw0MjUgTCAzNzAsNTMzIEwgMzI2LDU2MCBRIDMwMyw1NzIgMzAzLDU0OSBaIi8+CjwvZz48L2c+PC9zdmc+" alt class="w-7 h-7 object-contain" aria-hidden="true" data-stitch-original-src="41b886f8549a3ab6===../../images/mironu-symbol.svg">
             <span class="font-display text-title-lg tracking-tight text-dark-on-surface">mironu</span>
           </a>
@@ -395,23 +402,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="md:col-span-2 flex flex-col gap-sm">
           <span class="font-mono text-label-sm text-accent-highlight uppercase mb-xs">PLATFORM</span>
-          <a href="./products.html" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">보안 플랫폼</a>
-          <a href="./approach.html" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">업무 설계</a>
+          <a href="./products/" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">보안 플랫폼</a>
+          <a href="./approach/" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">업무 설계</a>
         </div>
 
         <div class="md:col-span-2 flex flex-col gap-sm">
           <span class="font-mono text-label-sm text-accent-highlight uppercase mb-xs">STUDIO &amp; LAB</span>
-          <a href="./company.html" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">회사 소개</a>
-          <a href="./lab.html" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">MIRONU LAB</a>
+          <a href="./company/" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">회사 소개</a>
+          <a href="./lab/" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">MIRONU LAB</a>
           <a href="https://sodam.mironu.com/" target="_blank" rel="noopener noreferrer" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">소담 시리즈 ↗</a>
-          <a href="./lab.html" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">원소·화학 컨텐츠</a>
+          <a href="./lab/" class="text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">원소·화학 컨텐츠</a>
         </div>
 
         <div class="md:col-span-3 flex flex-col gap-sm">
           <span class="font-mono text-label-sm text-accent-highlight uppercase mb-xs">GOVERNANCE &amp; CONTACT</span>
           <p class="text-body-sm text-dark-on-surface-variant">ISMS-P · ISO-27001 · 공공 관리실태 평가 대응</p>
           <p class="text-body-sm text-dark-on-surface-variant">고객 데이터 비공개 원칙 준수</p>
-          <a href="./contact.html" class="inline-flex items-center gap-sm mt-xs px-md py-sm rounded-full bg-accent-highlight text-brand-navy font-label text-label-lg w-fit hover:opacity-90 transition-opacity">
+          <a href="./contact/" class="inline-flex items-center gap-sm mt-xs px-md py-sm rounded-full bg-accent-highlight text-brand-navy font-label text-label-lg w-fit hover:opacity-90 transition-opacity">
             <span>프로젝트 · 도입 문의</span>
             <span aria-hidden="true">↗</span>
           </a>
